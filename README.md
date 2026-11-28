@@ -24,14 +24,14 @@ To use the Classic application icon from mpv 0.40.0, use the following command f
 MPV_APP_BUNDLE_ALT_ICON=classic.icns ./install.sh
 ```
 
-Once v1.0.3 is published on GitHub, you can also install that release with:
+To install v1.0.3 from GitHub, run:
 
 ```bash
 curl -fsSLo install-mpv-1.0.3.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh &&
   bash install-mpv-1.0.3.sh
 ```
 
-If you'd like to install **mpv.app** with a different icon (e.g., `alternative-02.icns`, `/path-to/your-favorite-icon.icns`), you can specify it using the MPV_APP_BUNDLE_ALT_ICON environment variable. Run this command instead:
+Set `MPV_APP_BUNDLE_ALT_ICON` to `classic.icns` or the absolute path to a custom `.icns` file when running the downloaded installer:
 
 ```bash
 curl -fsSLo install-mpv-1.0.3.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh &&
