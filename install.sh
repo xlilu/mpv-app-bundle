@@ -3,7 +3,7 @@ set -e
 
 applications=/Applications
 app_name=mpv.app
-icon=${MPV_APP_BUNDLE_ALT_ICON:-mpv.icns}
+icon=${MPV_APP_BUNDLE_ALT_ICON:-icon.icns}
 
 if ! mpv_path=$(command -v mpv); then
 	echo "Please install mpv with Homebrew and run this script again." >&2
@@ -33,7 +33,7 @@ EOL
 chmod +x "$contents/MacOS/mpv-wrapper"
 
 cp Info.plist "$contents/Info.plist"
-cp "$icon" "$contents/Resources/mpv.icns"
+cp "$icon" "$contents/Resources/icon.icns"
 cp document.icns "$contents/Resources/"
 plutil -lint -s "$contents/Info.plist"
 

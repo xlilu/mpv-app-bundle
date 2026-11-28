@@ -10,7 +10,7 @@
     <key>CFBundleVersion</key>
     <string>1.0.3</string>
     <key>CFBundleIconFile</key>
-    <string>mpv.icns</string>
+    <string>icon.icns</string>
     <key>LSArchitecturePriority</key>
     <array>
         <string>arm64</string>

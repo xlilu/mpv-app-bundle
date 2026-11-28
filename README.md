@@ -1,5 +1,7 @@
 # mpv-app-bundle
 
+English | [简体中文](README.zh-CN.md)
+
 The missing app bundle for Homebrew [mpv](https://github.com/mpv-player/mpv).
 
 # Installation
