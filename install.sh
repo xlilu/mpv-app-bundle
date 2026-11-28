@@ -43,7 +43,7 @@ cat <<EOL > "$contents/Info.plist"
     <key>CFBundleName</key>
     <string>mpv</string>
     <key>CFBundleVersion</key>
-    <string>1.0</string>
+    <string>1.0.1</string>
     <key>CFBundleIconFile</key>
     <string>mpv.icns</string>
     <key>LSArchitecturePriority</key>
@@ -63,7 +63,7 @@ cat <<EOL > "$contents/Info.plist"
             <string>public.m3u-playlist</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-        <string>playlist_icon</string>
+        <string>document.icns</string>
     </dict>
     <dict>
         <key>CFBundleTypeName</key>
@@ -75,7 +75,7 @@ cat <<EOL > "$contents/Info.plist"
             <string>org.xiph.xspf-playlist</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-        <string>playlist_icon</string>
+        <string>document.icns</string>
     </dict>
     <dict>
         <key>CFBundleTypeName</key>
@@ -87,13 +87,15 @@ cat <<EOL > "$contents/Info.plist"
             <string>public.pls-playlist</string>
         </array>
         <key>CFBundleTypeIconFile</key>
-        <string>playlist_icon</string>
+        <string>document.icns</string>
     </dict>
     <dict>
 	<key>CFBundleTypeName</key>
 	<string>Audio Document</string>
 	<key>CFBundleTypeRole</key>
 	<string>Viewer</string>
+	<key>CFBundleTypeIconFile</key>
+	<string>document.icns</string>
 	<key>LSHandlerRank</key>
 	<string>Owner</string>
 	<key>LSItemContentTypes</key>
@@ -108,6 +110,8 @@ cat <<EOL > "$contents/Info.plist"
 	<string>Video Document</string>
 	<key>CFBundleTypeRole</key>
 	<string>Viewer</string>
+	<key>CFBundleTypeIconFile</key>
+	<string>document.icns</string>
 	<key>LSHandlerRank</key>
 	<string>Owner</string>
 	<key>LSItemContentTypes</key>
@@ -127,6 +131,8 @@ cat <<EOL > "$contents/Info.plist"
 	<string>public.mkv</string>
 	<key>UTTypeDescription</key>
 	<string>MKV Video</string>
+	<key>UTTypeIconFile</key>
+	<string>document.icns</string>
 	<key>UTTypeConformsTo</key>
 	<array>
 	    <string>public.movie</string>
@@ -148,6 +154,8 @@ cat <<EOL > "$contents/Info.plist"
 	<string>public.ogg</string>
 	<key>UTTypeDescription</key>
 	<string>OGG Audio</string>
+	<key>UTTypeIconFile</key>
+	<string>document.icns</string>
 	<key>UTTypeConformsTo</key>
 	<array>
 	    <string>public.audio</string>
@@ -169,6 +177,8 @@ cat <<EOL > "$contents/Info.plist"
 	<string>public.flv</string>
 	<key>UTTypeDescription</key>
 	<string>FLV Video</string>
+	<key>UTTypeIconFile</key>
+	<string>document.icns</string>
 	<key>UTTypeConformsTo</key>
 	<array>
 	    <string>public.movie</string>
@@ -190,6 +200,8 @@ cat <<EOL > "$contents/Info.plist"
 	<string>public.webm</string>
 	<key>UTTypeDescription</key>
 	<string>WebM Video</string>
+	<key>UTTypeIconFile</key>
+	<string>document.icns</string>
 	<key>UTTypeConformsTo</key>
 	<array>
 	    <string>public.movie</string>
@@ -212,6 +224,7 @@ cat <<EOL > "$contents/Info.plist"
 EOL
 
 cp "$icon" "$contents/Resources/mpv.icns"
+cp document.icns "$contents/Resources/"
 plutil -lint -s "$contents/Info.plist"
 
 mv -n "$bundle" "$applications/"

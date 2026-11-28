@@ -13,23 +13,23 @@ brew install mpv
 To install **mpv.app** from local release files, put the archive and its checksum in the same directory and run:
 
 ```bash
-shasum -a 256 -c mpv-app-bundle-1.0.0.tar.gz.sha256 &&
-  tar -xzf mpv-app-bundle-1.0.0.tar.gz &&
-  (cd mpv-app-bundle-1.0.0 && ./install.sh)
+shasum -a 256 -c mpv-app-bundle-1.0.1.tar.gz.sha256 &&
+  tar -xzf mpv-app-bundle-1.0.1.tar.gz &&
+  (cd mpv-app-bundle-1.0.1 && ./install.sh)
 ```
 
-Once v1.0.0 is published on GitHub, you can also install that release with:
+Once v1.0.1 is published on GitHub, you can also install that release with:
 
 ```bash
-curl -fsSLo install-mpv-1.0.0.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.0/install-raw.sh &&
-  bash install-mpv-1.0.0.sh
+curl -fsSLo install-mpv-1.0.1.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.1/install-raw.sh &&
+  bash install-mpv-1.0.1.sh
 ```
 
 If you'd like to install **mpv.app** with a different icon (e.g., `alternative-02.icns`, `/path-to/your-favorite-icon.icns`), you can specify it using the MPV_APP_BUNDLE_ALT_ICON environment variable. Run this command instead:
 
 ```bash
-curl -fsSLo install-mpv-1.0.0.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.0/install-raw.sh &&
-  MPV_APP_BUNDLE_ALT_ICON=alternative-02.icns bash install-mpv-1.0.0.sh
+curl -fsSLo install-mpv-1.0.1.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.1/install-raw.sh &&
+  MPV_APP_BUNDLE_ALT_ICON=alternative-02.icns bash install-mpv-1.0.1.sh
 ```
 
 After installation, you can find **mpv.app** in the `/Applications` folder and use context menu items to run media files.

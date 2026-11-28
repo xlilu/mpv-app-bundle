@@ -2,7 +2,7 @@
 
 set -e
 
-version=1.0.0
+version=1.0.1
 package="mpv-app-bundle-$version"
 archive="$package.tar.gz"
 url="https://github.com/xlilu/mpv-app-bundle/releases/download/v$version"
