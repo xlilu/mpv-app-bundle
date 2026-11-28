@@ -2,11 +2,17 @@
 
 set -e
 
+version=1.0.0
+package="mpv-app-bundle-$version"
+archive="$package.tar.gz"
+url="https://github.com/xlilu/mpv-app-bundle/releases/download/v$version"
+
 tmpdir=$(mktemp -d)
-cd $tmpdir
-curl -LO https://github.com/9beach/mpv-app-bundle/archive/refs/heads/main.zip 
-unzip main.zip
-cd mpv-app-bundle-main
+trap 'rm -rf "$tmpdir"' EXIT
+cd "$tmpdir"
+curl -fsSL "$url/$archive" -o "$archive"
+curl -fsSL "$url/$archive.sha256" -o "$archive.sha256"
+shasum -a 256 -c "$archive.sha256"
+tar -xzf "$archive"
+cd "$package"
 ./install.sh
-cd ../..
-rm -rf $tmpdir

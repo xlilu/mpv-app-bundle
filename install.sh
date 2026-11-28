@@ -1,44 +1,38 @@
 #!/bin/bash
+set -e
 
-MPV_APP_BUNDLE_APP_NAME="mpv.app"
-MPV_APP_BUNDLE_APP_PATH="/Applications/$MPV_APP_BUNDLE_APP_NAME"
-MPV_APP_BUNDLE_MPV_PATH="$(which mpv)"
-MPV_APP_BUNDLE_ICON_PATH="mpv.icns"
+applications=/Applications
+app_name=mpv.app
+icon=${MPV_APP_BUNDLE_ALT_ICON:-mpv.icns}
 
-if ! [ "x$MPV_APP_BUNDLE_ALT_ICON" = "x" ]; then
-	MPV_APP_BUNDLE_ICON_PATH=$MPV_APP_BUNDLE_ALT_ICON
-fi
-
-if [ "x$MPV_APP_BUNDLE_MPV_PATH" = "x" ]; then
-	echo "Please install mpv with homebrew and run this script again."
+if ! mpv_path=$(command -v mpv); then
+	echo "Please install mpv with Homebrew and run this script again." >&2
 	exit 1
 fi
 
-if [ -d "$MPV_APP_BUNDLE_APP_PATH" ]; then
-	echo "$MPV_APP_BUNDLE_APP_PATH is already installed."
-	echo "Please remove it and try again."
+if [[ ! -f "$icon" ]]; then
+	echo "Icon file not found: $icon" >&2
 	exit 1
 fi
 
-if ! [ -f "$MPV_APP_BUNDLE_ICON_PATH" ]; then
-	echo "Please set MPV_APP_BUNDLE_ICON_PATH correctly."
-	exit 1
-fi
+stage=$(mktemp -d "$applications/.mpv-install.XXXXXX")
+trap 'rm -rf "$stage"' EXIT
+bundle="$stage/$app_name"
+contents="$bundle/Contents"
+mkdir -p "$contents/MacOS" "$contents/Resources"
 
-mkdir -p "$MPV_APP_BUNDLE_APP_PATH/Contents/MacOS"
-mkdir -p "$MPV_APP_BUNDLE_APP_PATH/Contents/Resources"
-
-cat <<EOL > "$MPV_APP_BUNDLE_APP_PATH/Contents/MacOS/mpv-wrapper"
+cat <<EOL > "$contents/MacOS/mpv-wrapper"
 #!/bin/bash
 
 [ -d /opt/homebrew/bin ] && export PATH="$PATH:/opt/homebrew/bin"
 [ -d /usr/local/bin ] && export PATH="$PATH:/usr/local/bin"
 
-$MPV_APP_BUNDLE_MPV_PATH --player-operation-mode=pseudo-gui "\$@"
+export MPVBUNDLE=true
+exec $(printf '%q' "$mpv_path") --player-operation-mode=pseudo-gui "\$@"
 EOL
-chmod +x "$MPV_APP_BUNDLE_APP_PATH/Contents/MacOS/mpv-wrapper"
+chmod +x "$contents/MacOS/mpv-wrapper"
 
-cat <<EOL > "$MPV_APP_BUNDLE_APP_PATH/Contents/Info.plist"
+cat <<EOL > "$contents/Info.plist"
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
@@ -217,6 +211,14 @@ cat <<EOL > "$MPV_APP_BUNDLE_APP_PATH/Contents/Info.plist"
 </plist>
 EOL
 
-cp "$MPV_APP_BUNDLE_ICON_PATH" "$MPV_APP_BUNDLE_APP_PATH/Contents/Resources/mpv.icns"
+cp "$icon" "$contents/Resources/mpv.icns"
+plutil -lint -s "$contents/Info.plist"
 
-echo "$MPV_APP_BUNDLE_APP_NAME has been created and moved to Applications folder."
+mv -n "$bundle" "$applications/"
+# macOS mv -n also returns success when it skips an existing bundle.
+if [[ -d "$bundle" ]]; then
+	echo "$applications/$app_name already exists. Please remove it and try again." >&2
+	exit 1
+fi
+
+echo "Installed $applications/$app_name"
