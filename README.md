@@ -29,15 +29,13 @@ MPV_APP_BUNDLE_ALT_ICON=classic.icns ./install.sh
 To install v1.0.3 from GitHub, run:
 
 ```bash
-curl -fsSLo install-mpv-1.0.3.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh &&
-  bash install-mpv-1.0.3.sh
+curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh | bash
 ```
 
-Set `MPV_APP_BUNDLE_ALT_ICON` to `classic.icns` or the absolute path to a custom `.icns` file when running the downloaded installer:
+For the Classic icon, run the command below. You can also replace `classic.icns` with the absolute path to a custom `.icns` file.
 
 ```bash
-curl -fsSLo install-mpv-1.0.3.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh &&
-  MPV_APP_BUNDLE_ALT_ICON=classic.icns bash install-mpv-1.0.3.sh
+curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh | MPV_APP_BUNDLE_ALT_ICON=classic.icns bash
 ```
 
 After installation, you can find **mpv.app** in the `/Applications` folder and use context menu items to run media files.
