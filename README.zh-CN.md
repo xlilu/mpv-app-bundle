@@ -16,24 +16,18 @@ brew install mpv
 
 ### 从 GitHub 安装
 
-下载 v1.0.3 的安装脚本。
-
-```bash
-curl -fsSLo install-mpv-1.0.3.sh https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh
-```
-
-下载成功后，按所需图标选择一条命令执行。
+按所需图标运行下面的一条命令，即可安装 v1.0.3。
 
 **默认图标**
 
 ```bash
-bash install-mpv-1.0.3.sh
+curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh | bash
 ```
 
 **经典图标（来自 mpv 0.40.0）**
 
 ```bash
-MPV_APP_BUNDLE_ALT_ICON=classic.icns bash install-mpv-1.0.3.sh
+curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh | MPV_APP_BUNDLE_ALT_ICON=classic.icns bash
 ```
 
 ### 从本地发布包安装
