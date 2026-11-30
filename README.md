@@ -4,27 +4,15 @@ English | [简体中文](README.zh-CN.md)
 
 The missing app bundle for Homebrew [mpv](https://github.com/mpv-player/mpv).
 
-# Installation
+## Installation
 
-First, You need to install **mpv** on macOS. Run the following command in the terminal:
+Install mpv with Homebrew first.
 
 ```bash
 brew install mpv
 ```
 
-To install **mpv.app** from local release files, put the archive and its checksum in the same directory and run:
-
-```bash
-shasum -a 256 -c mpv-app-bundle-1.0.3.tar.gz.sha256 &&
-  tar -xzf mpv-app-bundle-1.0.3.tar.gz &&
-  (cd mpv-app-bundle-1.0.3 && ./install.sh)
-```
-
-To use the Classic application icon from mpv 0.40.0, use the following command for the installation step inside the extracted directory:
-
-```bash
-MPV_APP_BUNDLE_ALT_ICON=classic.icns ./install.sh
-```
+### Install from GitHub
 
 To install v1.0.3 from GitHub, run:
 
@@ -37,6 +25,23 @@ For the Classic icon, run the command below. You can also replace `classic.icns`
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh | MPV_APP_BUNDLE_ALT_ICON=classic.icns bash
 ```
+
+### Install from a local source archive
+
+If macOS displays “Apple could not verify” when running the original `install.sh`, use the source archive below. It builds the launcher on your Mac. If you need Apple's Command Line Tools, run `xcode-select --install` and finish the installation first.
+
+Save both v1.0.3 files in the same folder. [Source archive](https://github.com/xlilu/mpv-app-bundle/releases/download/v1.0.3/mpv-app-bundle-1.0.3-source.tar.gz) · [SHA-256 checksum](https://github.com/xlilu/mpv-app-bundle/releases/download/v1.0.3/mpv-app-bundle-1.0.3-source.tar.gz.sha256)
+
+Open Terminal in that folder and run the following commands. For the Classic icon from mpv 0.40.0, replace the last line with `MPV_APP_BUNDLE_ALT_ICON=classic.icns make install`.
+
+```bash
+shasum -a 256 -c mpv-app-bundle-1.0.3-source.tar.gz.sha256 &&
+  tar -xzf mpv-app-bundle-1.0.3-source.tar.gz &&
+  cd mpv-app-bundle-1.0.3-source &&
+  make install
+```
+
+## Usage
 
 After installation, you can find **mpv.app** in the `/Applications` folder and use context menu items to run media files.
 

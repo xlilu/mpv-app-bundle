@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-为通过 Homebrew 安装的 mpv 添加 `mpv.app`，让你可以直接在访达中打开媒体文件。播放时使用的仍是 Homebrew 安装的 mpv。[mpv 项目主页](https://github.com/mpv-player/mpv)
+为 Homebrew [mpv](https://github.com/mpv-player/mpv) 提供缺失的应用程序包。
 
 ## 安装
 
@@ -30,30 +30,19 @@ curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install
 curl -fsSL https://raw.githubusercontent.com/xlilu/mpv-app-bundle/v1.0.3/install-raw.sh | MPV_APP_BUNDLE_ALT_ICON=classic.icns bash
 ```
 
-### 从本地发布包安装
+### 从本地源码包安装
 
-将 `mpv-app-bundle-1.0.3.tar.gz` 和 `mpv-app-bundle-1.0.3.tar.gz.sha256` 下载到同一目录。[v1.0.3 发布页](https://github.com/xlilu/mpv-app-bundle/releases/tag/v1.0.3)
+如果运行旧包里的 `install.sh` 时看到“Apple 无法验证”，可以使用下面的源码包，在自己的 Mac 上编译启动器。如果尚未安装 Apple 命令行开发工具，请先运行 `xcode-select --install`，按提示完成安装。
 
-在该目录中运行以下命令。校验通过后，命令会解压发布包并进入安装目录。
+将 v1.0.3 的这两个文件下载到同一目录。[源码包](https://github.com/xlilu/mpv-app-bundle/releases/download/v1.0.3/mpv-app-bundle-1.0.3-source.tar.gz) · [SHA-256 校验文件](https://github.com/xlilu/mpv-app-bundle/releases/download/v1.0.3/mpv-app-bundle-1.0.3-source.tar.gz.sha256)
 
-```bash
-shasum -a 256 -c mpv-app-bundle-1.0.3.tar.gz.sha256 &&
-  tar -xzf mpv-app-bundle-1.0.3.tar.gz &&
-  cd mpv-app-bundle-1.0.3
-```
-
-在解压后的目录中，按所需图标选择一条命令执行。
-
-**默认图标**
+在终端进入下载文件所在的目录，运行以下命令。如需经典图标，将最后一行换成 `MPV_APP_BUNDLE_ALT_ICON=classic.icns make install`。
 
 ```bash
-./install.sh
-```
-
-**经典图标**
-
-```bash
-MPV_APP_BUNDLE_ALT_ICON=classic.icns ./install.sh
+shasum -a 256 -c mpv-app-bundle-1.0.3-source.tar.gz.sha256 &&
+  tar -xzf mpv-app-bundle-1.0.3-source.tar.gz &&
+  cd mpv-app-bundle-1.0.3-source &&
+  make install
 ```
 
 两种安装方式都支持自定义图标。将经典图标命令中的 `classic.icns` 换成自己的 `.icns` 文件的绝对路径即可。路径中含有空格时，用双引号括起来。
